@@ -1,0 +1,530 @@
+/* BentoLingo: Tasty Word Quest
+   Estilos responsive, mobile-first y diseño tipo app educativa
+   Paleta de colores cálidos, tarjetas con bordes redondeados,
+   sombras suaves y tipografía del sistema.
+*/
+
+:root {
+  --primary-color: #ff6b35;
+  --primary-light: #ff8c5a;
+  --secondary-color: #2c3e50;
+  --success-color: #27ae60;
+  --error-color: #e74c3c;
+  --background: #fdf6ec;
+  --card-bg: #ffffff;
+  --text-primary: #2c3e50;
+  --text-secondary: #666666;
+  --accent-color: #f4a261;
+}
+
+/* Reset y base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: clamp(14px, 2vw, 16px);
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--background);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Layout containers */
+.screen {
+  display: none;
+  min-height: 100vh;
+  position: relative;
+}
+
+.screen.active {
+  display: block;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Header / Header de juego */
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 420px;
+  margin-bottom: 24px;
+  padding: 0 16px;
+}
+
+.score, .streak {
+  font-size: clamp(12px, 1.5vw, 14px);
+  color: var(--text-secondary);
+}
+
+.score span, .streak span {
+  color: var(--text-primary);
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+/* Indicador de bonificación por racha */
+.streak-bonus {
+  background: var(--primary-color);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: clamp(10px, 1.2vw, 12px);
+  margin-left: 8px;
+  animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.timer {
+  text-align: right;
+  font-size: clamp(14px, 2vw, 18px);
+  font-weight: 600;
+  color: var(--primary-color);
+  min-width: 40px;
+  position: relative;
+  padding-right: 80px;
+}
+
+/* Barra de progreso del temporizador */
+.timer::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 4px;
+  background: var(--primary-color);
+  border-radius: 2px;
+  opacity: 0.3;
+  animation: timer-progress var(--timer-duration, 45s) linear forwards;
+}
+
+@keyframes timer-progress {
+  0% { width: 100%; }
+  100% { width: 0%; }
+}
+
+.timer.low::after {
+  background: var(--error-color);
+  animation: timer-progress-low var(--timer-duration, 45s) linear forwards;
+}
+
+@keyframes timer-progress-low {
+  0% { width: 100%; }
+  10% { width: 25%; }
+  90% { width: 0%; }
+}
+
+/* Área de juego */
+.game-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  max-width: 420px;
+  width: 100%;
+}
+
+.dish-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 16px 0;
+}
+
+.emoji-giant {
+  font-size: clamp(64px, 15vw, 120px);
+  margin-bottom: 8px;
+}
+
+.dish-name {
+  font-size: clamp(18px, 4vw, 24px);
+  font-weight: 600;
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* Botones de respuesta */
+.answer-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.answer-btn {
+  background: var(--card-bg);
+  border: 2px solid var(--primary-color);
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-size: clamp(14px, 2.5vw, 16px);
+  font-weight: 500;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+  min-height: 48px; /* mínimo táctil */
+}
+
+.answer-btn:hover {
+  background: var(--primary-light);
+  border-color: var(--primary-light);
+}
+
+.answer-btn.correct {
+  background: var(--success-color);
+  color: white;
+  border-color: var(--success-color);
+  animation: pulse 0.5s ease;
+  box-shadow: 0 0 20px rgba(39, 174, 96, 0.4);
+}
+
+.answer-btn.wrong {
+  background: var(--error-color);
+  color: white;
+  border-color: var(--error-color);
+  animation: shake 0.5s ease;
+  box-shadow: 0 0 20px rgba(231, 76, 60, 0.4);
+}
+
+.answer-btn.correct::after {
+  content: " ✨";
+  position: relative;
+  margin-left: 4px;
+  animation: sparkle 0.5s ease;
+}
+
+.answer-btn.wrong::before {
+  content: " ❌";
+  position: relative;
+  margin-right: 4px;
+  animation: mark 0.5s ease;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-8px); }
+  80% { transform: translateX(8px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.2); }
+}
+
+@keyframes mark {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(1.1); }
+}
+
+/* Información del Chef IA */
+.chef-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.chef-info-btn {
+  background: none;
+  border: none;
+  color: var(--primary-color);
+  font-size: clamp(12px, 1.8vw, 14px);
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.chef-info-text {
+  background: var(--card-bg);
+  border: 2px solid var(--primary-color);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: clamp(12px, 2vw, 14px);
+  text-align: center;
+  max-width: 90%;
+  display: none;
+}
+
+.chef-info-text.show {
+  display: block;
+}
+
+/* Footer de juego */
+.game-footer {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  max-width: 420px;
+  margin-top: 24px;
+}
+
+.restart-btn, .mute-btn {
+  flex: 1;
+  background: none;
+  border: 2px solid var(--text-secondary);
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-size: clamp(14px, 2vw, 16px);
+  font-weight: 500;
+  padding: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.restart-btn:hover, .mute-btn:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+/* Pantalla de inicio */
+.language-selector, .game-mode-selector, .player-range-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.language-selector label, .game-mode-selector label {
+  display: block;
+  font-size: clamp(14px, 2vw, 16px);
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.language-selector select, .game-mode-selector select {
+  width: 100%;
+  padding: 12px;
+  font-size: clamp(14px, 2vw, 16px);
+  border: 2px solid var(--primary-color);
+  border-radius: 8px;
+  background: var(--background);
+  cursor: pointer;
+}
+
+.language-selector select:focus, .game-mode-selector select:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.start-btn {
+  width: 100%;
+  max-width: 420px;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: clamp(16px, 3vw, 18px);
+  font-weight: 600;
+  padding: 16px;
+  cursor: pointer;
+  margin-top: 24px;
+  transition: background 0.2s ease;
+}
+
+.start-btn:hover {
+  background: var(--primary-light);
+}
+
+/* Sección de tutorial */
+.tutorial-section {
+  background: var(--background);
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 24px;
+  font-size: clamp(12px, 2vw, 14px);
+  color: var(--text-secondary);
+  border: 1px solid var(--primary-color);
+}
+
+.tutorial-section h3 {
+  margin-top: 0;
+  color: var(--primary-color);
+  font-size: clamp(14px, 2vw, 16px);
+  margin-bottom: 16px;
+}
+
+.tutorial-section ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.tutorial-section li {
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.tutorial-section li strong {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* Rangos culinarios */
+.range-card {
+  background: var(--primary-color);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: clamp(12px, 2vw, 14px);
+}
+
+/* Pantalla de resultados */
+.result-stats {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.result-stats p {
+  font-size: clamp(14px, 2vw, 16px);
+  text-align: center;
+}
+
+.result-stats p span {
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.range-upgrade {
+  background: var(--success-color);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: clamp(12px, 2vw, 14px);
+  display: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.range-upgrade.show {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Historial de partidas */
+.game-history {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 16px;
+  width: 100%;
+  max-width: 420px;
+  margin-top: 24px;
+  font-size: clamp(12px, 2vw, 14px);
+}
+
+.history-title {
+  font-size: clamp(13px, 2vw, 14px);
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--primary-color);
+}
+
+.history-list {
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.history-list li {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--primary-color);
+}
+
+.history-list li:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.history-score {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.history-date {
+  color: var(--text-secondary);
+  font-size: smaller;
+}
+
+.play-again-btn {
+  width: 100%;
+  max-width: 420px;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: clamp(16px, 3vw, 18px);
+  font-weight: 600;
+  padding: 16px;
+  cursor: pointer;
+  margin-top: 24px;
+  transition: background 0.2s ease;
+}
+
+.play-again-btn:hover {
+  background: var(--primary-light);
+}
+
+/* Responsive: móvil 375px */
+@media (max-width: 420px) {
+  .game-header, .game-area, .game-footer {
+    padding: 0 12px;
+  }
+
+  .answer-buttons {
+    gap: 8px;
+  }
+
+  .answer-btn {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .restart-btn, .mute-btn {
+    padding: 10px;
+    font-size: 14px;
+  }
+}

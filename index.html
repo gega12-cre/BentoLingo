@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BentoLingo: Tasty Word Quest</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="assets/icons/favicon.svg">
+</head>
+<body>
+  <div id="app">
+    <!-- Pantalla de inicio -->
+    <div id="start-screen" class="screen active">
+      <h1>BentoLingo: Tasty Word Quest</h1>
+
+      <div class="language-selector">
+        <label>Idioma objetivo:</label>
+        <select id="language-select">
+          <option value="en">Inglés</option>
+          <option value="eu">Euskara</option>
+          <option value="es">Español</option>
+          <option value="de">Alemán</option>
+        </select>
+      </div>
+
+      <div class="game-mode-selector">
+        <label>Modo de juego:</label>
+        <select id="mode-select">
+          <option value="visual">Modo Visual Kids (sin límite de tiempo)</option>
+          <option value="speed">Modo Speed Chef (45 segundos)</option>
+        </select>
+      </div>
+
+      <div class="player-range-card">
+        <h2>Rango culinario actual</h2>
+        <div id="player-range" class="range-card">Pinche</div>
+        <p>0 - 99 pts</p>
+      </div>
+
+      <div class="tutorial-section">
+        <h3>Cómo jugar</h3>
+        <ul>
+          <li><strong>Selecciona el idioma</strong>: Elige a qué idioma quieres aprender (Inglés, Euskara o Español)</li>
+          <li><strong>Elige modo</strong>: <em>Visual Kids</em> sin tiempo o <em>Speed Chef</em> contra el reloj de 45 segundos</li>
+          <li><strong>Observa el plato</strong>: Un emoji aparecerá con el nombre del alimento</li>
+          <li><strong>Elige respuesta</strong>: Toca el botón que creas correcto (4 opciones: 1 correcta + 3 distractores)</li>
+          <li><strong>Suma puntos</strong>: Cada acierto suma puntos + bonus por racha + bonus de tiempo (modo Speed)</li>
+          <li><strong>Sube de rango</strong>: Acumula puntos para pasar de Pinche → Cocinero → Chef Ejecutivo</li>
+        </ul>
+      </div>
+
+      <button id="start-button" class="start-btn">Empezar a jugar</button>
+    </div>
+
+    <!-- Pantalla de juego -->
+    <div id="game-screen" class="screen">
+      <header class="game-header">
+        <div class="score">Puntuación: <span id="score">0</span></div>
+        <div class="streak">Racha: <span id="streak">0</span></div>
+
+        <div id="timer" class="timer">45</div>
+      </header>
+
+      <main class="game-area">
+        <div class="dish-card">
+          <div class="emoji-giant" id="dish-emoji"></div>
+          <div class="dish-name" id="dish-name"></div>
+        </div>
+
+        <div class="answer-buttons" id="answer-buttons">
+          <!-- 4 botones de respuesta se generarán dinámicamente -->
+        </div>
+
+        <div class="chef-info" id="chef-info">
+          <button class="chef-info-btn">Dato del Chef IA</button>
+          <p class="chef-info-text" id="chef-info-text"></p>
+        </div>
+      </main>
+
+      <footer class="game-footer">
+        <button id="restart-button">Volver al inicio</button>
+        <button id="mute-button">Silenciar audio</button>
+      </footer>
+    </div>
+
+    <!-- Pantalla de resultados -->
+    <div id="result-screen" class="screen">
+      <h2>¡Juego Terminado!</h2>
+      <div class="result-stats">
+        <p>Puntuación final: <span id="final-score">0</span></p>
+        <p>Aciertos: <span id="correct-count">0</span></p>
+        <p>Mejor racha: <span id="best-streak">0</span></p>
+      </div>
+      <p id="range-upgrade"></p>
+      <button id="play-again-button">Jugar de nuevo</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
